@@ -1,1 +1,131 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA | Future of Technology</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080914;--panel:#111426;--purple:#8b5cf6;--blue:#38bdf8;--text:#f5f5ff;--muted:#9295ad}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#252052 0%,transparent 38%),var(--bg);color:var(--text);font-family:'Vazirmatn',sans-serif;min-height:100vh}
+button,input{font:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#090a18cc;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.logo{font-size:29px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#a78bfa,#38bdf8);background-clip:text;color:transparent}
+nav{display:flex;gap:28px}
+nav a{color:#c6c7d7;text-decoration:none;font-size:14px}
+nav a:hover{color:#a78bfa}
+.actions{display:flex;gap:10px;align-items:center}
+.small-btn{border:1px solid #ffffff25;background:#ffffff0b;color:white;padding:9px 13px;border-radius:12px;cursor:pointer}
+.hero{padding:90px 8% 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;min-height:480px}
+.eyebrow{color:#a78bfa;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(43px,6vw,76px);line-height:1.2;margin:20px 0}
+h1 span{background:linear-gradient(90deg,#a78bfa,#38bdf8);background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:2;font-size:16px;max-width:500px}
+.primary{border:0;border-radius:13px;padding:14px 25px;color:white;background:linear-gradient(100deg,#7545e8,#247fdb);cursor:pointer;box-shadow:0 8px 35px #7045e844;margin-top:18px}
+.hero-art{height:310px;border:1px solid #ffffff18;border-radius:28px;background:radial-gradient(circle at 50% 40%,#5638a855,transparent 58%),linear-gradient(145deg,#191a36,#0c1020);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #9b82ff55;border-radius:50%;transform:rotateX(65deg)}
+.hero-art:after{width:290px;height:290px}
+.device{font-size:115px;filter:drop-shadow(0 0 35px #8b5cf6);z-index:1}
+.section{padding:45px 8%}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.section h2{font-size:27px;margin:0}
+.muted{color:var(--muted)}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.cat{padding:10px 19px;border-radius:12px;border:1px solid #ffffff19;background:#111426;color:#c7c8dc;cursor:pointer}
+.cat.active,.cat:hover{background:#6944bd33;border-color:#9673fa;color:#c5aaff}
+.search{width:min(100%,270px);background:#121528;border:1px solid #ffffff20;border-radius:12px;padding:11px 14px;color:white;outline:none}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(145deg,#171a30,#101221);border:1px solid #ffffff12;border-radius:20px;padding:18px;transition:.3s;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:#8964e9;box-shadow:0 15px 40px #6844d322}
+.product-img{height:165px;border-radius:15px;background:radial-gradient(circle,#34335e,#15172a);display:grid;place-items:center;font-size:75px;margin-bottom:18px}
+.tag{font-size:11px;color:#a78bfa;background:#8b5cf622;padding:5px 9px;border-radius:20px}
+.card h3{margin:13px 0 5px}
+.price{font-weight:800;font-size:19px;color:#a5e5ff}
+.add{width:100%;margin-top:15px;padding:11px;border:1px solid #7955ca;background:#7955ca20;color:#d9caff;border-radius:11px;cursor:pointer}
+.add:hover{background:#7955ca;color:white}
+footer{padding:35px 8%;border-top:1px solid #ffffff13;color:var(--muted);text-align:center;margin-top:55px}
+#toast{position:fixed;bottom:22px;left:22px;background:#282047;padding:13px 20px;border-radius:12px;display:none;z-index:10}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{height:240px}.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){header{padding:0 4%}.logo{font-size:23px}.hero,.section{padding-left:5%;padding-right:5%}.products{grid-template-columns:1fr}.actions{gap:5px}.small-btn{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NOVA.</div>
+<nav>
+<a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+<a href="#products" data-fa="محصولات" data-en="Products">محصولات</a>
+<a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+</nav>
+<div class="actions">
+<button class="small-btn" id="lang">EN</button>
+<button class="small-btn" onclick="showCart()">🛒 <span id="count">0</span></button>
+</div>
+</header>
+<main>
+<section class="hero" id="home">
+<div>
+<div class="eyebrow" data-fa="نسل بعدی تکنولوژی" data-en="THE NEXT GENERATION OF TECH">نسل بعدی تکنولوژی</div>
+<h1 data-fa="آینده را<br><span>تجربه کن.</span>" data-en="Experience<br><span>the future.</span>">آینده را<br><span>تجربه کن.</span></h1>
+<p data-fa="به دنیای تکنولوژی خوش آمدید. جدیدترین محصولات دیجیتال با طراحی مدرن و تجربه خرید متفاوت." data-en="Welcome to the world of technology. Discover modern digital products and a different shopping experience.">به دنیای تکنولوژی خوش آمدید. جدیدترین محصولات دیجیتال با طراحی مدرن و تجربه خرید متفاوت.</p>
+<button class="primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})" data-fa="مشاهده محصولات ←" data-en="Explore products →">مشاهده محصولات ←</button>
+</div>
+<div class="hero-art"><div class="device">◈</div></div>
+</section>
+<section class="section" id="products">
+<div class="section-head">
+<div><div class="eyebrow" data-fa="منتخب NOVA" data-en="NOVA SELECTION">منتخب NOVA</div><h2 data-fa="محصولات ویژه" data-en="Featured products">محصولات ویژه</h2></div>
+<input class="search" id="search" placeholder="جست‌وجوی محصول..." oninput="render()">
+</div>
+<div class="categories">
+<button class="cat active" onclick="filter('all',this)" data-fa="همه" data-en="All">همه</button>
+<button class="cat" onclick="filter('phone',this)" data-fa="موبایل" data-en="Phones">موبایل</button>
+<button class="cat" onclick="filter('laptop',this)" data-fa="لپ‌تاپ" data-en="Laptops">لپ‌تاپ</button>
+<button class="cat" onclick="filter('accessory',this)" data-fa="لوازم جانبی" data-en="Accessories">لوازم جانبی</button>
+</div>
+<div class="products" id="grid"></div>
+</section>
+<section class="section" id="about">
+<div class="eyebrow">ABOUT NOVA</div>
+<h2 data-fa="تکنولوژی، فراتر از انتظار." data-en="Technology beyond expectations.">تکنولوژی، فراتر از انتظار.</h2>
+<p class="muted" data-fa="NOVA یک نمونه فروشگاه مفهومی برای نمایش تجربه‌ای مدرن از خرید محصولات دیجیتال است." data-en="NOVA is a concept store showcasing a modern digital shopping experience.">NOVA یک نمونه فروشگاه مفهومی برای نمایش تجربه‌ای مدرن از خرید محصولات دیجیتال است.</p>
+</section>
+</main>
+<footer>© 2026 NOVA — Future starts here.</footer>
+<div id="toast"></div>
+<script>
+const products=[
+{id:1,type:'phone',icon:'📱',fa:'گوشی هوشمند Nova X',en:'Nova X Smartphone',price:58900000},
+{id:2,type:'laptop',icon:'💻',fa:'لپ‌تاپ نوا پرو',en:'Nova Pro Laptop',price:92500000},
+{id:3,type:'accessory',icon:'🎧',fa:'هدفون بی‌سیم',en:'Wireless Headphones',price:4850000},
+{id:4,type:'phone',icon:'📲',fa:'گوشی Nova Ultra',en:'Nova Ultra Phone',price:74900000},
+{id:5,type:'laptop',icon:'🖥️',fa:'لپ‌تاپ Creator',en:'Creator Laptop',price:113000000},
+{id:6,type:'accessory',icon:'⌚',fa:'ساعت هوشمند',en:'Smart Watch',price:6900000}
+];
+let lang='fa',category='all',cart=[];
+function money(n){return lang==='fa'?n.toLocaleString('fa-IR')+' تومان':'$'+Math.round(n/90000).toLocaleString('en-US')}
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let list=products.filter(p=>(category==='all'||p.type===category)&&(p.fa+' '+p.en).toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><div class="product-img">${p.icon}</div><span class="tag">NOVA COLLECTION</span><h3>${p[lang]}</h3><div class="price">${money(p.price)}</div><button class="add" onclick="add(${p.id})">${lang==='fa'?'افزودن به سبد خرید +':'Add to cart +'}</button></article>`).join('');
+}
+function filter(c,b){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function add(id){cart.push(id);document.getElementById('count').textContent=cart.length;toast(lang==='fa'?'به سبد خرید اضافه شد':'Added to cart')}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+function showCart(){let total=cart.reduce((s,id)=>s+products.find(p=>p.id===id).price,0);alert(lang==='fa'?'تعداد محصولات: '+cart.length+'\nمجموع نمایشی: '+money(total):'Items: '+cart.length+'\nDemo total: '+money(total))}
+document.getElementById('lang').onclick=()=>{
+lang=lang==='fa'?'en':'fa';
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='fa'?'rtl':'ltr';
+document.getElementById('lang').textContent=lang==='fa'?'EN':'فارسی';
+document.querySelectorAll('[data-fa]').forEach(el=>el.innerHTML=el.dataset[lang]);
+document.getElementById('search').placeholder=lang==='fa'?'جست‌وجوی محصول...':'Search products...';
+render();
+};
+render();
+</script>
+</body>
+</html>
+
